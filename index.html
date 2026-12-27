@@ -1,662 +1,293 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bilal Khan — Data Analytics, Machine Learning and Applied AI portfolio.">
+  <meta name="theme-color" content="#f8f5ed">
   <title>Bilal Khan | Data Analytics Portfolio</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --background: #f8f5ed;
+      --surface: #fffdf8;
+      --subtle: #f1eadc;
+      --text: #292a24;
+      --muted: #666258;
+      --accent: #a0442f;
+      --accent-hover: #803321;
+      --accent-soft: #f5e3d7;
+      --line: #e2d9ca;
+      --olive: #4f6046;
+      --shadow: 0 12px 35px rgba(71, 50, 27, .07);
+      --radius: 18px;
     }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background: var(--background); color: var(--text); line-height: 1.65; }
+    a { color: var(--accent); text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; border-radius: 4px; }
+    a:hover { color: var(--accent-hover); }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.04em; line-height: 1.08; }
+    h3 { line-height: 1.3; letter-spacing: -.025em; }
+    .container { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+    .skip-link { position: absolute; z-index: 100; left: 16px; top: -100px; padding: 10px 16px; background: var(--surface); }
+    .skip-link:focus { top: 10px; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    /* Header */
+    header { position: sticky; top: 0; z-index: 20; background: rgba(248,245,237,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+    nav { display: flex; align-items: center; justify-content: space-between; min-height: 73px; gap: 24px; }
+    .logo { color: var(--text); font-size: 1.2rem; font-weight: 750; letter-spacing: -.045em; white-space: nowrap; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; list-style: none; padding: 0; margin: 0; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 550; }
+    .nav-links a:hover { color: var(--accent); }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: #0b1020;
-      color: #f8fafc;
-      line-height: 1.6;
-    }
+    /* Intro */
+    .hero { background: radial-gradient(ellipse at 91% 15%, #f3dfcb 0%, transparent 58%), var(--background); border-bottom: 1px solid var(--line); padding: 90px 0 82px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 70px; align-items: center; }
+    .eyebrow { font-weight: 700; color: var(--accent); font-size: .78rem; letter-spacing: .105em; text-transform: uppercase; margin-bottom: 24px; }
+    h1 { font-size: clamp(3.5rem, 6.4vw, 5.7rem); margin-bottom: 24px; }
+    h1 span { color: var(--accent); }
+    .hero-description { font-size: 1.13rem; color: var(--muted); max-width: 610px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn { display: inline-flex; justify-content: center; align-items: center; padding: 12px 20px; min-height: 46px; border: 1px solid var(--line); border-radius: 8px; color: var(--text); font-size: .92rem; font-weight: 650; background: var(--surface); transition: background .18s, color .18s, border-color .18s; }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: white; }
+    .profile-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
+    .profile-card h2 { font-size: 1.75rem; margin-bottom: 13px; }
+    .profile-card > p { color: var(--muted); font-size: .95rem; margin-bottom: 20px; }
+    .focus-list { margin: 0; }
+    .focus-list div { border-top: 1px solid var(--line); padding: 14px 0; }
+    .focus-list div:last-child { padding-bottom: 0; }
+    dt { font-weight: 700; font-size: .9rem; color: var(--olive); margin-bottom: 3px; }
+    dd { margin-left: 0; font-size: .92rem; color: var(--muted); }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    /* Shared sections */
+    .section { padding: 70px 0; }
+    .section-header { max-width: 700px; margin-bottom: 30px; }
+    .section-header h2 { font-size: clamp(2.4rem, 5vw, 3.5rem); margin-bottom: 13px; }
+    .section-header p { color: var(--muted); font-size: 1.03rem; }
+    .about-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 25px; }
+    .card h3 { font-size: 1.17rem; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: .97rem; }
 
-    .container {
-      width: 90%;
-      max-width: 1150px;
-      margin: 0 auto;
-    }
+    /* Projects */
+    #projects { background: #f3eee4; border-block: 1px solid var(--line); }
+    .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+    .project { display: flex; flex-direction: column; min-height: 285px; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    .project:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #c9af97; }
+    .project-tag { display: inline-block; align-self: flex-start; font-size: .74rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 5px; padding: 5px 9px; margin-bottom: 17px; }
+    .project h3 { font-size: 1.28rem; margin-bottom: 12px; }
+    .tech, .skills { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin: 18px 0 22px; }
+    .tech li, .skills li { color: #505047; background: #f5f1e9; border: 1px solid #e7dfd1; border-radius: 5px; padding: 4px 9px; font-size: .76rem; font-weight: 600; }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; margin-top: auto; padding-top: 3px; font-size: .9rem; font-weight: 700; }
+    .project-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(11, 16, 32, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.18);
-    }
+    /* Skills */
+    .skills { margin: 0; gap: 10px; }
+    .skills li { color: var(--olive); background: #eef0e6; border-color: #d8dfd1; padding: 8px 13px; font-size: .9rem; }
 
-    nav {
-      min-height: 72px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.4px;
-    }
-
-    .logo span {
-      color: #38bdf8;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-      color: #cbd5e1;
-      font-size: 0.95rem;
-    }
-
-    .nav-links a:hover {
-      color: #38bdf8;
-    }
-
-    .hero {
-      min-height: calc(100vh - 72px);
-      display: grid;
-      align-items: center;
-      padding: 72px 0;
-      background:
-        radial-gradient(circle at top right, rgba(56, 189, 248, 0.18), transparent 38%),
-        radial-gradient(circle at top left, rgba(168, 85, 247, 0.18), transparent 32%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 42px;
-      align-items: center;
-    }
-
-    .eyebrow {
-      color: #38bdf8;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      font-size: 0.82rem;
-      margin-bottom: 18px;
-    }
-
-    h1 {
-      font-size: clamp(2.7rem, 7vw, 5.7rem);
-      line-height: 0.98;
-      margin-bottom: 24px;
-      letter-spacing: -0.055em;
-    }
-
-    .hero p {
-      max-width: 720px;
-      color: #cbd5e1;
-      font-size: 1.15rem;
-      margin-bottom: 30px;
-    }
-
-    .buttons {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 13px 18px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.93rem;
-      transition: 0.2s ease;
-    }
-
-    .btn-primary {
-      background: #38bdf8;
-      color: #020617;
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      background: #7dd3fc;
-    }
-
-    .btn-secondary {
-      border: 1px solid rgba(203, 213, 225, 0.28);
-      color: #e2e8f0;
-    }
-
-    .btn-secondary:hover {
-      border-color: #38bdf8;
-      color: #38bdf8;
-      transform: translateY(-2px);
-    }
-
-    .profile-card {
-      background: rgba(15, 23, 42, 0.82);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 28px;
-      padding: 28px;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
-    }
-
-    .profile-card h2 {
-      font-size: 1.35rem;
-      margin-bottom: 14px;
-    }
-
-    .profile-card p {
-      margin-bottom: 18px;
-      font-size: 0.98rem;
-    }
-
-    .stat-list {
-      display: grid;
-      gap: 12px;
-    }
-
-    .stat {
-      padding: 14px;
-      border-radius: 16px;
-      background: rgba(30, 41, 59, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-    }
-
-    .stat strong {
-      display: block;
-      color: #f8fafc;
-    }
-
-    .stat span {
-      color: #94a3b8;
-      font-size: 0.93rem;
-    }
-
-    section {
-      padding: 88px 0;
-    }
-
-    .section-header {
-      max-width: 760px;
-      margin-bottom: 36px;
-    }
-
-    .section-header h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.05;
-      letter-spacing: -0.035em;
-      margin-bottom: 12px;
-    }
-
-    .section-header p {
-      color: #94a3b8;
-      font-size: 1.05rem;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-    }
-
-    .card {
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 24px;
-      padding: 24px;
-    }
-
-    .card h3 {
-      font-size: 1.25rem;
-      margin-bottom: 12px;
-    }
-
-    .card p,
-    .card li {
-      color: #cbd5e1;
-    }
-
-    .skills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .skill {
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
-
-    .project {
-      min-height: 330px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: 0.2s ease;
-    }
-
-    .project:hover {
-      transform: translateY(-5px);
-      border-color: rgba(56, 189, 248, 0.38);
-    }
-
-    .project-top {
-      display: grid;
-      gap: 12px;
-    }
-
-    .project-tag {
-      width: fit-content;
-      color: #67e8f9;
-      background: rgba(8, 145, 178, 0.13);
-      border: 1px solid rgba(103, 232, 249, 0.18);
-      padding: 6px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-    }
-
-    .project h3 {
-      font-size: 1.35rem;
-      line-height: 1.2;
-    }
-
-    .project p {
-      color: #cbd5e1;
-      font-size: 0.97rem;
-    }
-
-    .tech {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-    }
-
-    .tech span {
-      color: #dbeafe;
-      background: rgba(30, 41, 59, 0.8);
-      border: 1px solid rgba(148, 163, 184, 0.15);
-      padding: 6px 9px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .project-links {
-      display: flex;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .project-links a {
-      color: #38bdf8;
-      font-weight: 900;
-      font-size: 0.92rem;
-    }
-
-    .contact {
-      background:
-        linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(168, 85, 247, 0.12)),
-        rgba(15, 23, 42, 0.9);
-      border-top: 1px solid rgba(148, 163, 184, 0.12);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-    }
-
-    .contact-card {
-      text-align: center;
-      max-width: 760px;
-      margin: auto;
-    }
-
-    .contact-card p {
-      color: #cbd5e1;
-      margin: 14px 0 28px;
-      font-size: 1.05rem;
-    }
-
-    footer {
-      padding: 28px 0;
-      text-align: center;
-      color: #64748b;
-      font-size: 0.9rem;
-    }
+    /* Contact */
+    #contact { border-top: 1px solid var(--line); background: #ede5d7; }
+    .contact-card { max-width: 680px; margin-inline: auto; text-align: center; }
+    .contact-card h2 { font-size: clamp(2.4rem, 5vw, 3.5rem); }
+    .contact-card p { margin-top: 15px; color: var(--muted); }
+    .contact-card .buttons { justify-content: center; }
+    footer { padding: 24px 0; text-align: center; color: var(--muted); font-size: .85rem; }
 
     @media (max-width: 950px) {
-      .hero-grid,
-      .about-grid,
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .profile-card {
-        max-width: 620px;
-      }
+      .hero-grid { gap: 35px; }
+      .projects-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .hero { padding: 65px 0; }
     }
-
-    @media (max-width: 680px) {
-      nav {
-        flex-direction: column;
-        gap: 14px;
-        padding: 14px 0;
-      }
-
-      .nav-links {
-        gap: 14px;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
-
-      section {
-        padding: 62px 0;
-      }
+    @media (max-width: 720px) {
+      .container { width: calc(100% - 36px); }
+      nav { flex-wrap: wrap; justify-content: center; padding: 12px 0; gap: 8px 24px; }
+      .nav-links { justify-content: center; flex-wrap: wrap; gap: 18px; }
+      .hero-grid, .about-grid, .projects-grid { grid-template-columns: 1fr; }
+      .hero-grid { gap: 35px; }
+      h1 { font-size: clamp(2.9rem, 11vw, 4.5rem); }
+      .hero { padding: 54px 0; }
+      .section { padding: 48px 0; }
+      .project { min-height: auto; }
+      .section-header { margin-bottom: 22px; }
+      .card, .profile-card { padding: 21px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+      .project:hover { transform: none; }
     }
   </style>
 </head>
-<body>
+<body id="top">
+  <a href="#content" class="skip-link">Skip to content</a>
   <header>
-    <div class="container">
-      <nav>
-        <a href="#top" class="logo">Bilal<span>Khan</span></a>
-        <ul class="nav-links">
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
+    <nav class="container" aria-label="Main navigation">
+      <a href="#top" class="logo">Bilal<span>Khan</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
   </header>
-
-  <main id="top">
-    <section class="hero">
+  <main id="content">
+    <section class="hero" aria-labelledby="intro-title">
       <div class="container hero-grid">
         <div>
-          <p class="eyebrow">Data Analytics • Machine Learning • Applied AI</p>
-          <h1>Hi, I'm Bilal Khan.</h1>
-          <p>
-            I am a Data Analytics graduate student with a Computer Science background. I build projects in machine learning,
-            computer vision, network analysis, and data-driven decision making.
-          </p>
+          <p class="eyebrow">Data Analytics · Machine Learning · Applied AI</p>
+          <h1 id="intro-title">Hi, I’m <span>Bilal Khan.</span></h1>
+          <p class="hero-description">I am a Data Analytics graduate from Penn State with a Computer Science background. I build projects in machine learning, natural language processing, computer vision, network analysis, and data-driven decision making.</p>
           <div class="buttons">
             <a href="#projects" class="btn btn-primary">View My Projects</a>
-            <a href="https://github.com/Bilal3099" target="_blank" class="btn btn-secondary">GitHub</a>
-            <a href="https://www.linkedin.com/in/bilal-khan-a0a866269" target="_blank" class="btn btn-secondary">LinkedIn</a>
+            <a href="https://github.com/Bilal3099" class="btn" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/bilal-khan-a0a866269" class="btn" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           </div>
         </div>
-
-        <aside class="profile-card">
-          <h2>Portfolio Focus</h2>
-          <p>
-            My projects show experience with Python, notebooks, classification models, deep learning, image-based AI,
-            and exploratory data analysis.
-          </p>
-          <div class="stat-list">
-            <div class="stat">
-              <strong>Current Focus</strong>
-              <span>Data analytics, ML, NLP, and applied AI</span>
-            </div>
-            <div class="stat">
-              <strong>Tools</strong>
-              <span>Python, Jupyter, Pandas, Scikit-learn, TensorFlow</span>
-            </div>
-            <div class="stat">
-              <strong>Interests</strong>
-              <span>Education analytics, sports analytics, and computer vision</span>
-            </div>
-          </div>
+        <aside class="profile-card" aria-labelledby="focus-title">
+          <h2 id="focus-title">Portfolio Focus</h2>
+          <p>My projects span predictive modeling, natural language processing, deep learning, image-based AI, and exploratory data analysis.</p>
+          <dl class="focus-list">
+            <div><dt>Current Focus</dt><dd>Data analytics, machine learning, NLP, and applied AI</dd></div>
+            <div><dt>Tools</dt><dd>Python, SQL, Pandas, Scikit-learn, PyTorch, TensorFlow</dd></div>
+            
+          </dl>
         </aside>
       </div>
     </section>
 
-    <section id="about">
+    <section id="about" class="section">
       <div class="container">
         <div class="section-header">
           <h2>About Me</h2>
-          <p>
-            I like working on projects where data can be cleaned, explored, modeled, and converted into useful insights.
-          </p>
+          <p>I like working on projects where data can be cleaned, explored, modeled, and converted into useful insights.</p>
         </div>
-
         <div class="about-grid">
-          <div class="card">
+          <article class="card">
             <h3>Background</h3>
-            <p>
-              I have a Computer Science background and am currently focused on Data Analytics. My work includes machine learning,
-              deep learning, NLP, data mining, and data visualization projects.
-            </p>
-          </div>
-
-          <div class="card">
+            <p>I have a Master's in Data Analytics from Penn State and a Computer Science background. My work includes machine learning, deep learning, NLP, data mining, and data visualization projects.</p>
+          </article>
+          <article class="card">
             <h3>What I Build</h3>
-            <p>
-              I build predictive models, classification systems, data analysis notebooks, and computer vision projects. I care about
-              making the results understandable, not just building the model.
-            </p>
-          </div>
+            <p>I build predictive models, classification systems, NLP applications, data analysis notebooks, and computer vision projects. I care about making the results understandable, not just building the model.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="projects">
+    <section id="projects" class="section">
       <div class="container">
         <div class="section-header">
           <h2>Projects</h2>
-          <p>
-            A selection of projects from my GitHub, including data analysis, machine learning, network analysis, and deep learning.
-          </p>
+          <p>A selection of projects from my GitHub, including natural language processing, data analytics, machine learning, graph analysis, and deep learning.</p>
         </div>
-
         <div class="projects-grid">
+          <!-- To add a project, copy one complete article and edit its title, description, tags and repository URL. -->
           <article class="card project">
-            <div class="project-top">
-              <span class="project-tag">Data Analysis</span>
-              <h3>Kalboard360 Data Analysis</h3>
-              <p>
-                Data analysis project exploring patterns and insights from Kalboard360 data using Jupyter Notebook.
-              </p>
-              <div class="tech">
-                <span>Python</span>
-                <span>Jupyter Notebook</span>
-                <span>EDA</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Bilal3099/Kalboard360-Data-Analysis" target="_blank">View GitHub →</a>
-            </div>
+            <span class="project-tag">Natural Language Processing</span>
+            <h3>Automated Soccer Match Summarization</h3>
+            <p>Developed a system to generate match summaries from football commentary, comparing baseline approaches with T5 and BART transformer models using ROUGE and BLEU.</p>
+            <ul class="tech"><li>Python</li><li>T5</li><li>BART</li><li>ROUGE / BLEU</li></ul>
+            <a class="project-link" href="https://github.com/Bilal3099/Automated-Soccer-Match-Summarization-" target="_blank" rel="noopener noreferrer" aria-label="View Automated Soccer Match Summarization on GitHub">View GitHub <span aria-hidden="true">↗</span></a>
           </article>
-
           <article class="card project">
-            <div class="project-top">
-              <span class="project-tag">Network Analysis</span>
-              <h3>Amazon Network Analysis</h3>
-              <p>
-                Network analysis project using Amazon-related data to study relationships, connections, and graph-based patterns.
-              </p>
-              <div class="tech">
-                <span>Python</span>
-                <span>Graphs</span>
-                <span>Network Analysis</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Bilal3099/Amazon-Network-Analysis" target="_blank">View GitHub →</a>
-            </div>
+            <span class="project-tag">Recommender Systems</span>
+            <h3>Graph-Based Product Recommendation System</h3>
+            <p>Used an Amazon co-purchase network to analyze product communities and recommend related products through graph-based link prediction and ranking metrics.</p>
+            <ul class="tech"><li>Python</li><li>Link Prediction</li><li>Community Detection</li></ul>
+            <a class="project-link" href="https://github.com/Bilal3099/Graph-Based-Product-Recommendation-System" target="_blank" rel="noopener noreferrer" aria-label="View Graph-Based Product Recommendation System on GitHub">View GitHub <span aria-hidden="true">↗</span></a>
           </article>
-
           <article class="card project">
-            <div class="project-top">
-              <span class="project-tag">Machine Learning</span>
-              <h3>Stroke Prediction Model</h3>
-              <p>
-                Classification project using health-related features to predict stroke risk and evaluate machine learning performance.
-              </p>
-              <div class="tech">
-                <span>Python</span>
-                <span>Scikit-learn</span>
-                <span>Classification</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Bilal3099/KaggleStrokePrediction" target="_blank">View GitHub →</a>
-            </div>
+            <span class="project-tag">Data Analysis</span>
+            <h3>Kalboard360 Data Analysis</h3>
+            <p>Data analysis project exploring patterns and insights from Kalboard360 student data using Jupyter Notebook.</p>
+            <ul class="tech"><li>Python</li><li>Jupyter Notebook</li><li>EDA</li></ul>
+            <a class="project-link" href="https://github.com/Bilal3099/Kalboard360-Data-Analysis" target="_blank" rel="noopener noreferrer" aria-label="View Kalboard360 Data Analysis on GitHub">View GitHub <span aria-hidden="true">↗</span></a>
           </article>
-
           <article class="card project">
-            <div class="project-top">
-              <span class="project-tag">Computer Vision</span>
-              <h3>Face Mask Detection</h3>
-              <p>
-                Deep learning project for detecting whether a person is wearing a face mask using image classification.
-              </p>
-              <div class="tech">
-                <span>Python</span>
-                <span>Deep Learning</span>
-                <span>Image Classification</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Bilal3099/FaceMaskDetection" target="_blank">View GitHub →</a>
-            </div>
+            <span class="project-tag">Network Analysis</span>
+            <h3>Amazon Network Analysis</h3>
+            <p>Network analysis project using Amazon-related data to study relationships, connections, and graph-based patterns.</p>
+            <ul class="tech"><li>Python</li><li>Graphs</li><li>Network Analysis</li></ul>
+            <a class="project-link" href="https://github.com/Bilal3099/Amazon-Network-Analysis" target="_blank" rel="noopener noreferrer" aria-label="View Amazon Network Analysis on GitHub">View GitHub <span aria-hidden="true">↗</span></a>
           </article>
-
           <article class="card project">
-            <div class="project-top">
-              <span class="project-tag">Deep Learning</span>
-              <h3>Image Classification</h3>
-              <p>
-                Computer vision project using deep learning methods for image classification tasks.
-              </p>
-              <div class="tech">
-                <span>Python</span>
-                <span>Neural Networks</span>
-                <span>Computer Vision</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Bilal3099/ImageClassification" target="_blank">View GitHub →</a>
-            </div>
+            <span class="project-tag">Machine Learning</span>
+            <h3>Stroke Prediction Model</h3>
+            <p>Classification project using health-related features to predict stroke risk and evaluate machine learning performance.</p>
+            <ul class="tech"><li>Python</li><li>Scikit-learn</li><li>Classification</li></ul>
+            <a class="project-link" href="https://github.com/Bilal3099/KaggleStrokePrediction" target="_blank" rel="noopener noreferrer" aria-label="View Stroke Prediction Model on GitHub">View GitHub <span aria-hidden="true">↗</span></a>
           </article>
-
           <article class="card project">
-            <div class="project-top">
-              <span class="project-tag">Computer Vision</span>
-              <h3>Image Segmentation</h3>
-              <p>
-                Deep learning project focused on image segmentation using computer vision techniques.
-              </p>
-              <div class="tech">
-                <span>Python</span>
-                <span>Segmentation</span>
-                <span>Deep Learning</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Bilal3099/ImageSegmentation" target="_blank">View GitHub →</a>
-            </div>
+            <span class="project-tag">Computer Vision</span>
+            <h3>Face Mask Detection</h3>
+            <p>Deep learning project for detecting whether a person is wearing a face mask using image classification.</p>
+            <ul class="tech"><li>Python</li><li>Deep Learning</li><li>Image Classification</li></ul>
+            <a class="project-link" href="https://github.com/Bilal3099/FaceMaskDetection" target="_blank" rel="noopener noreferrer" aria-label="View Face Mask Detection on GitHub">View GitHub <span aria-hidden="true">↗</span></a>
           </article>
-
           <article class="card project">
-            <div class="project-top">
-              <span class="project-tag">Transfer Learning</span>
-              <h3>Transfer Learning</h3>
-              <p>
-                Project applying transfer learning methods to improve deep learning performance on image-based tasks.
-              </p>
-              <div class="tech">
-                <span>Python</span>
-                <span>Transfer Learning</span>
-                <span>TensorFlow</span>
-              </div>
-            </div>
-            <div class="project-links">
-              <a href="https://github.com/Bilal3099/Transfer-Learning" target="_blank">View GitHub →</a>
-            </div>
+            <span class="project-tag">Deep Learning</span>
+            <h3>Image Classification</h3>
+            <p>Computer vision project using deep learning methods for image classification tasks.</p>
+            <ul class="tech"><li>Python</li><li>Neural Networks</li><li>Computer Vision</li></ul>
+            <a class="project-link" href="https://github.com/Bilal3099/ImageClassification" target="_blank" rel="noopener noreferrer" aria-label="View Image Classification on GitHub">View GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="card project">
+            <span class="project-tag">Computer Vision</span>
+            <h3>Image Segmentation</h3>
+            <p>Deep learning project focused on image segmentation using computer vision techniques.</p>
+            <ul class="tech"><li>Python</li><li>Segmentation</li><li>Deep Learning</li></ul>
+            <a class="project-link" href="https://github.com/Bilal3099/ImageSegmentation" target="_blank" rel="noopener noreferrer" aria-label="View Image Segmentation on GitHub">View GitHub <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="card project">
+            <span class="project-tag">Transfer Learning</span>
+            <h3>Transfer Learning</h3>
+            <p>Project applying transfer learning methods to improve deep learning performance on image-based tasks.</p>
+            <ul class="tech"><li>Python</li><li>Transfer Learning</li><li>TensorFlow</li></ul>
+            <a class="project-link" href="https://github.com/Bilal3099/Transfer-Learning" target="_blank" rel="noopener noreferrer" aria-label="View Transfer Learning on GitHub">View GitHub <span aria-hidden="true">↗</span></a>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="skills">
+    <section id="skills" class="section">
       <div class="container">
         <div class="section-header">
           <h2>Skills</h2>
           <p>Tools and concepts I have used across coursework, projects, and personal work.</p>
         </div>
-
         <div class="card">
-          <div class="skills">
-            <span class="skill">Python</span>
-            <span class="skill">Jupyter Notebook</span>
-            <span class="skill">Pandas</span>
-            <span class="skill">NumPy</span>
-            <span class="skill">Scikit-learn</span>
-            <span class="skill">TensorFlow</span>
-            <span class="skill">Machine Learning</span>
-            <span class="skill">Deep Learning</span>
-            <span class="skill">Computer Vision</span>
-            <span class="skill">NLP</span>
-            <span class="skill">Data Mining</span>
-            <span class="skill">Data Visualization</span>
-            <span class="skill">SQL</span>
-            <span class="skill">GitHub</span>
-            <span class="skill">Google Colab</span>
-          </div>
+          <ul class="skills">
+            <li>Python</li><li>SQL</li><li>R</li><li>Jupyter Notebook</li>
+            <li>Pandas</li><li>NumPy</li><li>Scikit-learn</li><li>PyTorch</li>
+            <li>TensorFlow</li><li>Machine Learning</li><li>Deep Learning</li>
+            <li>Computer Vision</li><li>NLP</li><li>Data Mining</li>
+            <li>Data Visualization</li><li>Tableau</li><li>PostgreSQL</li>
+            <li>GitHub</li><li>Google Colab</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="contact">
-      <div class="container">
-        <div class="contact-card">
-          <h2>Get in Touch</h2>
-          <p>
-            Feel free to reach out for project discussions, collaboration, or data analytics opportunities.
-          </p>
-          <div class="buttons" style="justify-content: center;">
-            <a href="mailto:bilalk3099@gmail.com" class="btn btn-primary">Email Me</a>
-            <a href="https://github.com/Bilal3099" target="_blank" class="btn btn-secondary">GitHub</a>
-            <a href="https://www.linkedin.com/in/bilal-khan-a0a866269" target="_blank" class="btn btn-secondary">LinkedIn</a>
-            <a href="https://www.kaggle.com/bilalkhan3099" target="_blank" class="btn btn-secondary">Kaggle</a>
-          </div>
+    <section id="contact" class="section">
+      <div class="container contact-card">
+        <h2>Get in Touch</h2>
+        <p>Feel free to reach out for project discussions, collaboration, or opportunities in data analytics, machine learning, and AI.</p>
+        <div class="buttons">
+          <a href="mailto:bilalk3099@gmail.com" class="btn btn-primary">Email Me</a>
+          <a href="https://github.com/Bilal3099" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
+          <a href="https://www.linkedin.com/in/bilal-khan-a0a866269" target="_blank" rel="noopener noreferrer" class="btn">LinkedIn ↗</a>
+          <a href="https://www.kaggle.com/bilalkhan3099" target="_blank" rel="noopener noreferrer" class="btn">Kaggle ↗</a>
         </div>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="container">
-      <p>© 2026 Bilal Khan. Built with HTML, CSS, and GitHub Pages.</p>
-    </div>
-  </footer>
+  <footer><div class="container">© 2026 Bilal Khan · Built with HTML, CSS, and GitHub Pages.</div></footer>
 </body>
 </html>
